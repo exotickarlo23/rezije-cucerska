@@ -1,0 +1,79 @@
+[
+  {
+    "id": "hep",
+    "naziv": "HEP Elektra",
+    "kategorija": "Struja",
+    "boja": "#E8A33D",
+    "sifra": "Ugovorni račun 2202826585 · OMM 0157748138",
+    "iban": "HR9223400091510077598",
+    "dostava": "e-mail (mojracun.hep.hr)",
+    "kontakt": "0800 300 303",
+    "napomena": "Mjesečne rate (akontacije), obračun dvaput godišnje. Sljedeći obračun 06/2027."
+  },
+  {
+    "id": "plin",
+    "naziv": "Međimurje-plin",
+    "kategorija": "Plin",
+    "boja": "#4F7CAC",
+    "sifra": "Kupac M7149 · OMM 293008 · brojilo 25505684",
+    "iban": "HR0323400091116015148",
+    "dostava": "e-račun (eracun.medjimurje-plin.hr)",
+    "kontakt": "ured-velikagorica1@medjimurje-plin.hr · 099 168 1874",
+    "napomena": "Rok plaćanja do 28. u mjesecu za prethodni mjesec."
+  },
+  {
+    "id": "vio",
+    "naziv": "VIO (voda)",
+    "kategorija": "Voda",
+    "boja": "#3FA7A0",
+    "sifra": "Šifra kupca 5327996",
+    "iban": "",
+    "dostava": "zatražen e-račun (11.12.2026)",
+    "kontakt": "vio.info@zgh.hr",
+    "napomena": "Računi još stižu poštom."
+  },
+  {
+    "id": "holding",
+    "naziv": "Zagrebački holding",
+    "kategorija": "Komunalno",
+    "boja": "#8A6BB8",
+    "sifra": "Zahtjev #CPM:75356",
+    "iban": "",
+    "dostava": "zatražen e-račun (11.12.2026)",
+    "kontakt": "holding.centar@zgh.hr · 072 500 400",
+    "napomena": "Jedinstvena uplatnica: komunalna naknada, naknada za uređenje voda, odvoz otpada. Prijenos u tijeku."
+  },
+  {
+    "id": "bmd",
+    "naziv": "BMD upravitelj",
+    "kategorija": "Pričuva",
+    "boja": "#B8735A",
+    "sifra": "Prostor 00781012",
+    "iban": "HR2041240031335000117",
+    "dostava": "e-mail (zatražena nova adresa)",
+    "kontakt": "info@bmd-upravitelj.hr",
+    "napomena": "Pričuva 17,32 €/mj, rok 15. u sljedećem mjesecu."
+  },
+  {
+    "id": "a1",
+    "naziv": "A1",
+    "kategorija": "Internet",
+    "boja": "#D2453E",
+    "sifra": "ID 2714992 · Mega NET",
+    "iban": "",
+    "dostava": "e-račun (moj.a1.hr)",
+    "kontakt": "moj.a1.hr",
+    "napomena": "Kućni internet."
+  },
+  {
+    "id": "telemach",
+    "naziv": "Telemach",
+    "kategorija": "Mobitel",
+    "boja": "#5A9E4B",
+    "sifra": "Šifra korisnika 7135297801",
+    "iban": "HR2124070001100210729",
+    "dostava": "e-račun (telemach.hr)",
+    "kontakt": "095 1000 444",
+    "napomena": "Adresa na računu još Lukarišće – promijeniti preko podrške."
+  }
+]

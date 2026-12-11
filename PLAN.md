@@ -16,18 +16,18 @@ Svi računi stižu na **cucerska181a@gmail.com** i prosljeđuju se na turic.karl
 | BMD upravitelj | pričuva | mjesečno | prostor 00781012 |
 | A1 | internet | mjesečno | ID 2714992 |
 
-Telemach (mobitel) nije trošak stana – izvan dashboarda, osim ako se ne odluči drukčije.
+Telemach (mobitel) je uključen u režije (odlučeno 11.12.2026).
 
 ## Arhitektura (prijedlog)
-- **Frontend:** Next.js (App Router) + Tailwind, deploy na **Vercel**.
-- **Baza:** **Supabase** (Postgres) – tablice za pružatelje i račune.
-- **Pristup:** samo vlasnik – Supabase Auth (magic link na turic.karlo@gmail.com).
+- **Frontend:** Next.js (App Router) + Tailwind, deploy na **Vercel**. (odlučeno 11.12.2026)
+- **Podaci:** JSON u repou (`data/`), bez baze – odlučeno 11.12.2026.
+- **Pristup:** lozinka (DASHBOARD_PASSWORD).
 - **Unos računa:**
   1. Ručni unos u dashboardu (iznos, rok, mjesec) – radi od prvog dana.
   2. Automatski: zakazani Claude zadatak jednom tjedno čita nove račune iz Gmaila
-     (PDF/tekst), izvlači iznos, razdoblje, rok i poziv na broj i upisuje ih u Supabase.
+     (PDF/tekst), izvlači iznos, razdoblje, rok i poziv na broj i dodaje ih u `data/bills.json` (commit).
 - **Plaćanje:** status se označava u dashboardu (kvačica „plaćeno” + datum).
-  Kasnije moguće: sparivanje s KABA izvodom.
+  
 
 ## Model podataka
 **providers** – id, naziv, kategorija (struja/plin/voda/komunalno/pričuva/internet),
@@ -47,9 +47,9 @@ izvor (gmail message id), pdf_link, napomena
 5. **Pružatelji** – kontakt, šifre, IBAN, način dostave (sve na jednom mjestu).
 
 ## Faze
-1. **Temelj** – Next.js projekt, Supabase shema, seed s poznatim računima, deploy na Vercel.
+1. **Temelj** – Next.js projekt, JSON podaci s poznatim računima, deploy na Vercel.
 2. **Dashboard** – 5 ekrana iznad, ručni unos i označavanje plaćenog.
-3. **Automatski unos** – tjedni zakazani zadatak Gmail → Supabase.
+3. **Automatski unos** – tjedni zakazani zadatak Gmail → `data/bills.json`.
 4. **Dodaci** – potrošnja (kWh, m³), podsjetnici prije roka, izvoz u CSV.
 
 ## Poznati računi (seed)
@@ -62,7 +62,7 @@ izvor (gmail message id), pdf_link, napomena
 | Međimurje-plin | 2026-10 | 4,22 € | 30.11.2026 | provjeriti |
 | HEP | 28.8.–30.11.2026 (razlika) | 3,64 € | 29.12.2026 | otvoren |
 
-## Otvorena pitanja
-- Stack Next.js + Supabase + Vercel – OK?
-- Ide li Telemach (mobitel) u dashboard?
-- Plaćanje: samo ručno označavanje ili kasnije i sparivanje s bankovnim izvodom?
+## Odluke (11.12.2026)
+- Vercel + JSON u repou, bez baze.
+- Telemach ide u režije.
+- Plaćeno se označava ručno kvačicom; bez sparivanja s bankom.

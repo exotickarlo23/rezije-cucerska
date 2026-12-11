@@ -1,0 +1,27 @@
+[
+  {"id":"hep-2026-09","provider":"hep","mjesec":"2026-09","opis":"Rata 09/2026","iznos":21.4,"rok":"2026-10-12","poziv":"HR01 2202826585-260904-6","placeno":true,"placenoDatum":null},
+  {"id":"hep-2026-10","provider":"hep","mjesec":"2026-10","opis":"Rata 10/2026","iznos":23.48,"rok":"2026-11-05","poziv":"HR01 2202826585-261005-2","placeno":true,"placenoDatum":null},
+  {"id":"hep-2026-11","provider":"hep","mjesec":"2026-11","opis":"Obračun 28.8.–30.11.2026 (razlika)","iznos":3.64,"rok":"2026-12-29","poziv":"HR01 2202826585-261120-2","placeno":false,"placenoDatum":null},
+  {"id":"hep-2026-12","provider":"hep","mjesec":"2026-12","opis":"Rata 12/2026","iznos":4.32,"rok":"2027-01-05","poziv":"HR01 2202826585-261201-2","placeno":false,"placenoDatum":null},
+  {"id":"hep-2027-01","provider":"hep","mjesec":"2027-01","opis":"Rata 01/2027","iznos":4.32,"rok":"2027-02-05","poziv":"HR01 2202826585-270102-3","placeno":false,"placenoDatum":null},
+  {"id":"hep-2027-02","provider":"hep","mjesec":"2027-02","opis":"Rata 02/2027","iznos":4.32,"rok":"2027-03-05","poziv":"HR01 2202826585-270203-8","placeno":false,"placenoDatum":null},
+  {"id":"hep-2027-03","provider":"hep","mjesec":"2027-03","opis":"Rata 03/2027","iznos":4.32,"rok":"2027-04-05","poziv":"HR01 2202826585-270304-2","placeno":false,"placenoDatum":null},
+  {"id":"hep-2027-04","provider":"hep","mjesec":"2027-04","opis":"Rata 04/2027","iznos":4.23,"rok":"2027-05-05","poziv":"HR01 2202826585-270405-7","placeno":false,"placenoDatum":null},
+
+  {"id":"plin-2026-09","provider":"plin","mjesec":"2026-09","opis":"Plin 09/2026","iznos":9.61,"rok":"2026-10-28","poziv":null,"placeno":false,"placenoDatum":null},
+  {"id":"plin-2026-10","provider":"plin","mjesec":"2026-10","opis":"Plin 10/2026","iznos":4.22,"rok":"2026-11-30","poziv":"HR01 127601435369-1539914","placeno":false,"placenoDatum":null},
+
+  {"id":"bmd-2026-09","provider":"bmd","mjesec":"2026-09","opis":"Pričuva rujan 2026","iznos":17.32,"rok":"2026-10-15","poziv":"HR01 61-781012-20260910","placeno":false,"placenoDatum":null},
+  {"id":"bmd-2026-10","provider":"bmd","mjesec":"2026-10","opis":"Pričuva listopad 2026","iznos":17.32,"rok":"2026-11-15","poziv":"HR01 61-781012-20261011","placeno":false,"placenoDatum":null},
+  {"id":"bmd-2026-11","provider":"bmd","mjesec":"2026-11","opis":"Pričuva studeni 2026","iznos":17.32,"rok":"2026-12-15","poziv":"HR01 61-781012-2026115","placeno":false,"placenoDatum":null},
+  {"id":"bmd-2026-12","provider":"bmd","mjesec":"2026-12","opis":"Pričuva prosinac 2026","iznos":17.32,"rok":"2027-01-15","poziv":"HR01 61-781012-2026123","placeno":false,"placenoDatum":null},
+  {"id":"bmd-2027-01","provider":"bmd","mjesec":"2027-01","opis":"Pričuva siječanj 2027","iznos":17.32,"rok":"2027-02-15","poziv":"HR01 61-781012-2027014","placeno":false,"placenoDatum":null},
+
+  {"id":"a1-2026-09","provider":"a1","mjesec":"2026-09","opis":"Internet 09/2026","iznos":10.13,"rok":"2026-10-15","poziv":null,"placeno":true,"placenoDatum":null},
+  {"id":"a1-2026-10","provider":"a1","mjesec":"2026-10","opis":"Internet 10/2026","iznos":13.21,"rok":"2026-11-13","poziv":null,"placeno":true,"placenoDatum":null},
+  {"id":"a1-2026-11","provider":"a1","mjesec":"2026-11","opis":"Internet 11/2026","iznos":13.21,"rok":"2026-12-15","poziv":null,"placeno":true,"placenoDatum":null},
+
+  {"id":"telemach-2026-09","provider":"telemach","mjesec":"2026-09","opis":"Mobitel 09/2026","iznos":18.65,"rok":null,"poziv":"HR01 7135297801-6","placeno":true,"placenoDatum":null},
+  {"id":"telemach-2026-10","provider":"telemach","mjesec":"2026-10","opis":"Mobitel 10/2026","iznos":46.5,"rok":null,"poziv":"HR01 7135297801-6","placeno":true,"placenoDatum":null},
+  {"id":"telemach-2026-11","provider":"telemach","mjesec":"2026-11","opis":"Mobitel 11/2026","iznos":15.13,"rok":null,"poziv":"HR01 7135297801-6","placeno":true,"placenoDatum":null}
+]

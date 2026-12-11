@@ -1,0 +1,33 @@
+# Upute za Claudea – rezije-cucerska
+
+Dashboard režija za stan Čučerska cesta 181A. Podaci su u `data/bills.json` i `data/providers.json`.
+
+## Dodavanje novih računa
+Računi stižu na cucerska181a@gmail.com i prosljeđuju se na turic.karlo@gmail.com.
+Gmail pretraga: `to:cucerska181a@gmail.com` ili po pošiljatelju (hep.hr, medjimurje-plin.hr,
+zgh.hr, bmd-upravitelj.hr, a1.hr, telemach.hr).
+
+Za svaki novi račun dodaj jedan redak u `data/bills.json`, u blok svog pružatelja:
+
+```json
+{"id":"<provider>-<YYYY-MM>","provider":"<provider>","mjesec":"YYYY-MM","opis":"…","iznos":12.34,"rok":"YYYY-MM-DD","poziv":"HR01 …","placeno":false,"placenoDatum":null}
+```
+
+Pravila:
+- `id` mora biti jedinstven. Ako u istom mjesecu ima više računa istog pružatelja, dodaj sufiks (`hep-2026-11-obracun`).
+- `mjesec` = mjesec na koji se račun odnosi (ne datum izdavanja).
+- `iznos` = iznos za platiti s uplatnice, u eurima, broj s točkom.
+- `rok` = datum dospijeća s uplatnice; `null` ako ga nema.
+- Ne mijenjaj `placeno` postojećih računa – to označava vlasnik u dashboardu.
+- Ne dodaj račun koji već postoji (provjeri `poziv` i `mjesec`).
+- Jedan račun po retku, prazan redak između pružatelja.
+
+Pružatelji (`provider`): `hep`, `plin`, `vio`, `holding`, `bmd`, `a1`, `telemach`.
+
+## Gdje su iznosi
+- HEP: PDF u privitku; rate (akontacije) su navedene na zadnjoj stranici računa.
+- Međimurje-plin: PDF račun, „ZA PLATITI EUR”.
+- BMD: PDF s uplatnicama (po jedna za svaki mjesec, `pričuva:` iznos, „platiti do”).
+- Telemach: iznos u tijelu maila („Iznos: … EUR”).
+- A1: e-račun; iznos u mailu ili PDF-u.
+- VIO, Holding: još nema e-računa (zatraženo 11.12.2026).
