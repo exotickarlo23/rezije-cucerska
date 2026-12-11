@@ -3,7 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
-export function PaidToggle({ id, paid, canSave }: { id: string; paid: boolean; canSave: boolean }) {
+export function PaidToggle({
+  id,
+  paid,
+  canSave,
+  onSaved,
+}: {
+  id: string;
+  paid: boolean;
+  canSave: boolean;
+  /** Poziva se nakon uspješnog spremanja s novom vrijednošću */
+  onSaved?: (placeno: boolean) => void;
+}) {
   const router = useRouter();
   const [value, setValue] = useState(paid);
   const [busy, startTransition] = useTransition();
@@ -28,7 +39,8 @@ export function PaidToggle({ id, paid, canSave }: { id: string; paid: boolean; c
       setError(j.error ?? "Greška pri spremanju");
       return;
     }
-    startTransition(() => router.refresh());
+    if (onSaved) onSaved(next);
+    else startTransition(() => router.refresh());
   }
 
   return (

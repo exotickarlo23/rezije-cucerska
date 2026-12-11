@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Celebration } from "./Celebration";
 import { BarkodView } from "./BarkodView";
 import { PaidToggle } from "./PaidToggle";
 
@@ -19,7 +21,19 @@ type Props = {
 };
 
 export function RacunViewer({ id, naslov, iznos, detalji, pdf, barkod, placeno, canSave, startPlati }: Props) {
+  const router = useRouter();
   const [plati, setPlati] = useState(Boolean(startPlati && barkod));
+  const [slavi, setSlavi] = useState(false);
+
+  // Nakon označavanja „plaćeno” na barkodu: proslava, pa natrag na Pregled
+  function onSaved(placeno: boolean) {
+    if (!placeno) return router.refresh();
+    setSlavi(true);
+    setTimeout(() => {
+      router.push("/");
+      router.refresh();
+    }, 2500);
+  }
 
   // Esc zatvara barkod
   useEffect(() => {
@@ -72,7 +86,7 @@ export function RacunViewer({ id, naslov, iznos, detalji, pdf, barkod, placeno, 
               ✕ Zatvori
             </button>
             <span className="flex items-center gap-2 text-xs text-muted">
-              Plaćeno <PaidToggle id={id} paid={placeno} canSave={canSave} />
+              Plaćeno <PaidToggle id={id} paid={placeno} canSave={canSave} onSaved={onSaved} />
             </span>
           </div>
           <BarkodView src={barkod} alt={`HUB-3 barkod: ${naslov}`} />
@@ -83,6 +97,8 @@ export function RacunViewer({ id, naslov, iznos, detalji, pdf, barkod, placeno, 
           </div>
         </div>
       )}
+
+      {slavi && <Celebration iznos={iznos} />}
     </div>
   );
 }
