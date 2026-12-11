@@ -10,8 +10,10 @@ zgh.hr, bmd-upravitelj.hr, a1.hr, telemach.hr).
 Za svaki novi račun dodaj jedan redak u `data/bills.json`, u blok svog pružatelja:
 
 ```json
-{"id":"<provider>-<YYYY-MM>","provider":"<provider>","mjesec":"YYYY-MM","opis":"…","iznos":12.34,"rok":"YYYY-MM-DD","poziv":"HR01 …","placeno":false,"placenoDatum":null}
+{"id":"<provider>-<YYYY-MM>","provider":"<provider>","mjesec":"YYYY-MM","opis":"…","iznos":12.34,"rok":"YYYY-MM-DD","poziv":"HR01 …","placeno":false,"placenoDatum":null,"racun":"racuni/<ime>.pdf"}
 ```
+
+**Originalni račun (`racun`):** PDF iz maila spremi u `data/racuni/` (naziv samo slova, brojke i crtice, npr. `plin-2026-11.pdf`) i upiši `"racun":"racuni/plin-2026-11.pdf"`. Jedan PDF smije pokrivati više računa (npr. BMD uplatnice za 3 mjeseca). Ako PDF-a nema u mailu, upiši link na portal pružatelja (Telemach: link „PREUZMI” iz maila; A1: `https://moj.a1.hr/postpaid/residential/pregled-racuna`; plin: `https://eracun.medjimurje-plin.hr/webracun/home`).
 
 Pravila:
 - `id` mora biti jedinstven. Ako u istom mjesecu ima više računa istog pružatelja, dodaj sufiks (`hep-2026-11-obracun`).

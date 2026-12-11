@@ -22,6 +22,8 @@ export type Bill = {
   poziv: string | null;
   placeno: boolean;
   placenoDatum: string | null;
+  /** Originalni račun: "racuni/<ime>.pdf" (u data/) ili https link na portal pružatelja */
+  racun?: string | null;
 };
 
 export type BillStatus = "placeno" | "kasni" | "otvoreno" | "najavljeno";

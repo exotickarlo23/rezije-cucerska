@@ -5,6 +5,7 @@ import type { Bill, BillStatus, Provider } from "@/lib/types";
 import { datum, eur, mjesecNaziv } from "@/lib/format";
 import { Dot, StatusBadge } from "./ui";
 import { PaidToggle } from "./PaidToggle";
+import { RacunLink } from "./RacunLink";
 
 type Row = Bill & { s: BillStatus };
 
@@ -68,6 +69,7 @@ export function BillTable({ rows, providers, canSave }: { rows: Row[]; providers
               </div>
               <span className="hidden sm:inline"><StatusBadge s={r.s} /></span>
               <span className="num w-20 text-right text-sm font-semibold">{eur(r.iznos)}</span>
+              <RacunLink racun={r.racun} />
               <PaidToggle id={r.id} paid={r.placeno} canSave={canSave} />
             </div>
           );

@@ -3,6 +3,7 @@ import { addMonths, danas, datum, daniDo, eur, mjesecNaziv, status, trenutniMjes
 import { Card, CardTitle, Dot, Stat, StatusBadge } from "@/components/ui";
 import { StackedBars } from "@/components/StackedBars";
 import { PaidToggle } from "@/components/PaidToggle";
+import { RacunLink } from "@/components/RacunLink";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +78,7 @@ export default async function Pregled() {
                   </div>
                   <span className="hidden sm:inline"><StatusBadge s={r.s} /></span>
                   <span className="num w-20 text-right text-sm font-semibold">{eur(r.iznos)}</span>
+                  <RacunLink racun={r.racun} />
                   <PaidToggle id={r.id} paid={r.placeno} canSave={save} />
                 </div>
               );
