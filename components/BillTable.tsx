@@ -71,7 +71,7 @@ export function BillTable({ rows, providers, canSave }: { rows: Row[]; providers
               <span className="hidden sm:inline"><StatusBadge s={r.s} /></span>
               <span className="num w-20 text-right text-sm font-semibold">{eur(r.iznos)}</span>
               <PlatiButton id={r.id} barkod={r.s === "placeno" ? null : r.barkod} />
-              <RacunLink racun={r.racun} />
+              <RacunLink id={r.id} racun={r.racun} />
               <PaidToggle id={r.id} paid={r.placeno} canSave={canSave} />
             </div>
           );

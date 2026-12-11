@@ -5,7 +5,7 @@ export function PlatiButton({ id, barkod }: { id: string; barkod?: string | null
   if (!barkod) return <span className="w-7 sm:w-14" aria-hidden />;
   return (
     <Link
-      href={`/plati/${id}`}
+      href={`/racun/${id}?plati=1`}
       title="Prikaži barkod za plaćanje (m-zaba Foto plati)"
       className="inline-flex w-7 items-center justify-center gap-1 rounded-md bg-ink py-1 text-[11px] font-medium text-paper hover:bg-ink/85 sm:w-14 sm:px-2"
     >

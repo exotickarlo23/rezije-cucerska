@@ -1,13 +1,13 @@
 /** Gumb koji otvara originalni račun (PDF iz repoa ili portal pružatelja). */
-export function RacunLink({ racun }: { racun?: string | null }) {
+export function RacunLink({ id, racun }: { id: string; racun?: string | null }) {
   if (!racun) return <span className="w-7 sm:w-14" aria-hidden />;
   const isPdf = racun.startsWith("racuni/");
-  const href = isPdf ? `/api/racun/${racun.slice("racuni/".length)}` : racun;
+  const href = isPdf ? `/racun/${id}` : racun;
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={isPdf ? undefined : "_blank"}
+      rel={isPdf ? undefined : "noopener noreferrer"}
       title={isPdf ? "Otvori originalni račun (PDF)" : "Otvori račun na portalu pružatelja"}
       className="inline-flex w-7 items-center justify-center gap-1 sm:w-14 rounded-md border border-line bg-white py-1 sm:px-2 text-[11px] font-medium text-ink hover:border-ink/40"
     >
