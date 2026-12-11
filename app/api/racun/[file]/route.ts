@@ -1,17 +1,17 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-/** Vraća PDF računa iz data/racuni/. Zaštićeno lozinkom preko proxy.ts. */
+/** Vraća PDF računa ili sliku barkoda iz data/racuni/. Zaštićeno lozinkom preko proxy.ts. */
 export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }) {
   const { file } = await ctx.params;
-  if (!/^[a-z0-9-]+\.pdf$/i.test(file)) return new Response("Neispravan naziv", { status: 400 });
+  if (!/^[a-z0-9-]+\.(pdf|png)$/i.test(file)) return new Response("Neispravan naziv", { status: 400 });
 
   const pdf = (await fromGitHub(file)) ?? (await fromDisk(file));
   if (!pdf) return new Response("Račun nije pronađen", { status: 404 });
 
   return new Response(new Uint8Array(pdf), {
     headers: {
-      "Content-Type": "application/pdf",
+      "Content-Type": file.endsWith(".png") ? "image/png" : "application/pdf",
       "Content-Disposition": `inline; filename="${file}"`,
       "Cache-Control": "private, max-age=3600",
     },

@@ -2,8 +2,7 @@
 export function RacunLink({ racun }: { racun?: string | null }) {
   if (!racun) return <span className="w-7 sm:w-14" aria-hidden />;
   const isPdf = racun.startsWith("racuni/");
-  // #zoom=250: preglednikov PDF viewer otvara račun na 250 % – barkod se tako pouzdano skenira u m-zabi
-  const href = isPdf ? `/api/racun/${racun.slice("racuni/".length)}#zoom=250` : racun;
+  const href = isPdf ? `/api/racun/${racun.slice("racuni/".length)}` : racun;
   return (
     <a
       href={href}

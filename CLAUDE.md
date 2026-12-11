@@ -15,6 +15,8 @@ Za svaki novi račun dodaj jedan redak u `data/bills.json`, u blok svog pružate
 
 **Originalni račun (`racun`):** PDF iz maila spremi u `data/racuni/` (naziv samo slova, brojke i crtice, npr. `plin-2026-11.pdf`) i upiši `"racun":"racuni/plin-2026-11.pdf"`. Jedan PDF smije pokrivati više računa (npr. BMD uplatnice za 3 mjeseca). Ako PDF-a nema u mailu, upiši link na portal pružatelja (Telemach: link „PREUZMI” iz maila; A1: `https://moj.a1.hr/postpaid/residential/pregled-racuna`; plin: `https://eracun.medjimurje-plin.hr/webracun/home`).
 
+**Barkod za gumb „Plati”:** nakon dodavanja PDF-ova pokreni `python3 scripts/barkodovi.py` (treba `pip install zxing-cpp pillow` i `pdftoppm`). Skripta za svaki račun s PDF-om i pozivom na broj izreže odgovarajući HUB-3 barkod u `data/racuni/barkod-<id>.png` i upiše `"barkod"` u račun. Ako javi „nije pronađen”, provjeri `poziv`.
+
 Pravila:
 - `id` mora biti jedinstven. Ako u istom mjesecu ima više računa istog pružatelja, dodaj sufiks (`hep-2026-11-obracun`).
 - `mjesec` = mjesec na koji se račun odnosi (ne datum izdavanja).

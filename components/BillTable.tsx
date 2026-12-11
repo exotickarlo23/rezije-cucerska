@@ -6,6 +6,7 @@ import { datum, eur, mjesecNaziv } from "@/lib/format";
 import { Dot, StatusBadge } from "./ui";
 import { PaidToggle } from "./PaidToggle";
 import { RacunLink } from "./RacunLink";
+import { PlatiButton } from "./PlatiButton";
 
 type Row = Bill & { s: BillStatus };
 
@@ -69,6 +70,7 @@ export function BillTable({ rows, providers, canSave }: { rows: Row[]; providers
               </div>
               <span className="hidden sm:inline"><StatusBadge s={r.s} /></span>
               <span className="num w-20 text-right text-sm font-semibold">{eur(r.iznos)}</span>
+              <PlatiButton id={r.id} barkod={r.s === "placeno" ? null : r.barkod} />
               <RacunLink racun={r.racun} />
               <PaidToggle id={r.id} paid={r.placeno} canSave={canSave} />
             </div>

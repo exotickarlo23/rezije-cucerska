@@ -24,6 +24,8 @@ export type Bill = {
   placenoDatum: string | null;
   /** Originalni račun: "racuni/<ime>.pdf" (u data/) ili https link na portal pružatelja */
   racun?: string | null;
+  /** Izrezani HUB-3 barkod: "racuni/barkod-<id>.png" */
+  barkod?: string | null;
 };
 
 export type BillStatus = "placeno" | "kasni" | "otvoreno" | "najavljeno";

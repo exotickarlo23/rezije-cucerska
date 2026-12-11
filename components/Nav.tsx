@@ -13,7 +13,7 @@ const LINKS = [
 
 export function Nav() {
   const path = usePathname();
-  if (path === "/prijava") return null;
+  if (path === "/prijava" || path.startsWith("/plati")) return null;
   return (
     <nav className="-mx-1 flex gap-1 overflow-x-auto text-sm">
       {LINKS.map((l) => {
