@@ -8,7 +8,7 @@
   {"id":"hep-2027-03","provider":"hep","mjesec":"2027-03","opis":"Rata 03/2027","iznos":4.32,"rok":"2027-04-05","poziv":"HR01 2202826585-270304-2","placeno":false,"placenoDatum":null,"racun":"racuni/hep-obracun-2026-11.pdf","barkod":"racuni/barkod-hep-2027-03.png"},
   {"id":"hep-2027-04","provider":"hep","mjesec":"2027-04","opis":"Rata 04/2027","iznos":4.23,"rok":"2027-05-05","poziv":"HR01 2202826585-270405-7","placeno":false,"placenoDatum":null,"racun":"racuni/hep-obracun-2026-11.pdf","barkod":"racuni/barkod-hep-2027-04.png"},
 
-  {"id":"plin-2026-09","provider":"plin","mjesec":"2026-09","opis":"Plin 09/2026","iznos":9.61,"rok":"2026-10-28","poziv":null,"placeno":false,"placenoDatum":null,"racun":"https://eracun.medjimurje-plin.hr/webracun/home"},
+  {"id":"plin-2026-09","provider":"plin","mjesec":"2026-09","opis":"Plin 09/2026","iznos":9.61,"rok":"2026-10-28","poziv":null,"placeno":true,"placenoDatum":"2026-12-16","racun":"https://eracun.medjimurje-plin.hr/webracun/home"},
   {"id":"plin-2026-10","provider":"plin","mjesec":"2026-10","opis":"Plin 10/2026","iznos":4.22,"rok":"2026-11-30","poziv":"HR01 127601435369-1539914","placeno":true,"placenoDatum":"2026-12-12","racun":"https://eracun.medjimurje-plin.hr/webracun/home"},
 
   {"id":"bmd-2026-09","provider":"bmd","mjesec":"2026-09","opis":"Pričuva rujan 2026","iznos":17.32,"rok":"2026-10-15","poziv":"HR01 61-781012-20260910","placeno":true,"placenoDatum":"2026-12-11","racun":"racuni/bmd-2026-09-10.pdf","barkod":"racuni/barkod-bmd-2026-09.png"},
