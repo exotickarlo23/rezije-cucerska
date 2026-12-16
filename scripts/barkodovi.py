@@ -1,6 +1,7 @@
 """Izrezuje HUB-3 barkod (PDF417) za svaki račun iz njegovog PDF-a.
 
-Za svaki račun u data/bills.json koji ima `racun` = "racuni/<ime>.pdf" i `poziv`:
+Za svaki račun u data/bills.json koji ima `racun` = "racuni/<ime>.pdf"
+(ako nema `poziv`, uzima se barkod s istim iznosom i iz njega se upiše poziv):
   1. renderira PDF na 300 dpi,
   2. pronađe barkod čiji poziv na broj odgovara računu,
   3. izreže ga s bijelim rubom i spremi u data/racuni/barkod-<id>.png,
@@ -82,14 +83,23 @@ def main():
     done = 0
     for b in bills:
         racun, poziv = b.get("racun") or "", b.get("poziv") or ""
-        if not racun.startswith("racuni/") or not racun.endswith(".pdf") or not poziv:
+        if not racun.startswith("racuni/") or not racun.endswith(".pdf"):
             continue
         if b.get("barkod") and not redo:
             continue
         pdf = os.path.join(ROOT, "data", racun)
         if pdf not in cache:
             cache[pdf] = barcodes_in_pdf(pdf)
-        match = [(pg, bc) for pg, bc in cache[pdf] if poziv_of(bc).replace(" ", "") == poziv.replace(" ", "")]
+        if poziv:
+            match = [(pg, bc) for pg, bc in cache[pdf] if poziv_of(bc).replace(" ", "") == poziv.replace(" ", "")]
+        else:
+            # Nema poziva (npr. plin iz linka): uzmi barkod s istim iznosom, ili jedini barkod u PDF-u.
+            cents = f"{round(b['iznos'] * 100):015d}"
+            match = [(pg, bc) for pg, bc in cache[pdf] if cents in bc.bytes.decode("utf-8", "replace")] or (
+                cache[pdf] if len(cache[pdf]) == 1 else [])
+            if match:
+                b["poziv"] = poziv_of(match[0][1]) or None
+                print(f"  {b['id']}: poziv iz barkoda = {b['poziv']}")
         if not match:
             print(f"! {b['id']}: barkod s pozivom {poziv} nije pronađen u {racun}")
             continue
