@@ -1,0 +1,27 @@
+name: Preuzmi račune
+# Preuzima PDF račune s portala (plin, Telemach) i izrezuje barkodove.
+on:
+  push:
+    branches: [main]
+    paths: ['data/bills.json', 'scripts/**', '.github/workflows/racuni.yml']
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: { group: racuni, cancel-in-progress: false }
+jobs:
+  preuzmi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: pip install -q zxing-cpp pillow
+      - run: python3 scripts/preuzmi.py
+      - run: python3 scripts/barkodovi.py
+      - name: Spremi promjene
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nema promjena"; exit 0; fi
+          git -c user.name="rezije-bot" -c user.email="actions@github.com" commit -m "Preuzeti računi i barkodovi"
+          git pull --rebase -q origin main && git push -q origin main
