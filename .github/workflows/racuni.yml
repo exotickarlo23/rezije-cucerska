@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
-      - run: pip install -q zxing-cpp pillow
+      - run: pip install -q zxing-cpp pillow pdf417gen
       - run: python3 scripts/preuzmi.py
       - run: python3 scripts/barkodovi.py
       - name: Spremi promjene

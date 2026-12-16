@@ -76,6 +76,33 @@ def crop(page, bc):
     return out
 
 
+# Pružatelji bez PDF-a (račun samo na portalu): barkod se generira iz podataka uplatnice.
+UPLATITELJ = ("Karlo Turić", "Čučerska cesta 181A", "10040 Zagreb")
+HUB3 = {
+    "telemach": {
+        "primatelj": ("TELEMACH HRVATSKA D.O.O.", "JOSIPA MAROHNIĆA 1", "10000 ZAGREB"),
+        "iban": "HR2124070001100210729",
+        "namjena": "OTLC",
+    },
+}
+
+
+def hub3(b):
+    """Generira HUB-3 PDF417 barkod iz podataka računa (za račune bez PDF-a)."""
+    from pdf417gen import encode, render_image  # pip install pdf417gen
+
+    p = HUB3[b["provider"]]
+    model, _, poziv = b["poziv"].partition(" ")
+    data = "\n".join([
+        "HRVHUB30", "EUR", f"{round(b['iznos'] * 100):015d}",
+        *UPLATITELJ, *p["primatelj"], p["iban"], model, poziv, p["namjena"], b["opis"][:35],
+    ]) + "\n"
+    img = render_image(encode(data.encode("utf-8"), columns=9, security_level=4), scale=3, ratio=3, padding=0)
+    out = Image.new("L", (img.width + 2 * MARGIN, img.height + 2 * MARGIN), 255)
+    out.paste(img.convert("L"), (MARGIN, MARGIN))
+    return out
+
+
 def main():
     redo = "--sve" in sys.argv
     bills = load()
@@ -83,9 +110,25 @@ def main():
     done = 0
     for b in bills:
         racun, poziv = b.get("racun") or "", b.get("poziv") or ""
-        if not racun.startswith("racuni/") or not racun.endswith(".pdf"):
-            continue
         if b.get("barkod") and not redo:
+            continue
+        if not racun.startswith("racuni/") and b["provider"] in HUB3 and poziv:
+            name = f"barkod-{b['id']}.png"
+            try:
+                img = hub3(b)
+            except ImportError:
+                print(f"! {b['id']}: za generiranje barkoda treba pip install pdf417gen")
+                continue
+            dec = zxingcpp.read_barcodes(img)
+            if not dec or f"{round(b['iznos'] * 100):015d}" not in dec[0].text:
+                print(f"! {b['id']}: generirani barkod se ne čita")
+                continue
+            img.save(os.path.join(ROOT, "data", "racuni", name), optimize=False)
+            b["barkod"] = f"racuni/{name}"
+            done += 1
+            print(f"✓ {b['id']} → {name} (generiran iz uplatnice)")
+            continue
+        if not racun.startswith("racuni/") or not racun.endswith(".pdf"):
             continue
         pdf = os.path.join(ROOT, "data", racun)
         if pdf not in cache:

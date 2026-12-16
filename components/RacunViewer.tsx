@@ -12,7 +12,9 @@ type Props = {
   naslov: string;
   iznos: string;
   detalji: string;
-  pdf: string;
+  /** PDF računa; null kad je račun samo na portalu (tada se prikazuje `link`) */
+  pdf: string | null;
+  link?: string | null;
   barkod: string | null;
   placeno: boolean;
   canSave: boolean;
@@ -20,7 +22,7 @@ type Props = {
   startPlati?: boolean;
 };
 
-export function RacunViewer({ id, naslov, iznos, detalji, pdf, barkod, placeno, canSave, startPlati }: Props) {
+export function RacunViewer({ id, naslov, iznos, detalji, pdf, link, barkod, placeno, canSave, startPlati }: Props) {
   const router = useRouter();
   const [plati, setPlati] = useState(Boolean(startPlati && barkod));
   const [slavi, setSlavi] = useState(false);
@@ -47,20 +49,34 @@ export function RacunViewer({ id, naslov, iznos, detalji, pdf, barkod, placeno, 
       <div className="flex items-center justify-between gap-3 border-b border-line bg-card px-4 py-2.5 text-sm">
         <Link href="/" className="shrink-0 rounded-full px-3 py-1.5 text-muted hover:bg-paper">← Natrag</Link>
         <p className="min-w-0 truncate text-center text-xs text-muted">{naslov}</p>
-        <a href={pdf} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-muted underline">
-          Nova kartica
-        </a>
+        {(pdf ?? link) ? (
+          <a href={(pdf ?? link)!} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-muted underline">
+            Nova kartica
+          </a>
+        ) : <span className="w-16" />}
       </div>
 
+      {!pdf && (
+        <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted">
+          <p className="num text-3xl font-semibold text-ink">{iznos}</p>
+          <p>{detalji}</p>
+          {link && (
+            <a href={link} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line bg-white px-3 py-2 text-ink">
+              Otvori račun
+            </a>
+          )}
+        </div>
+      )}
+
       {/* PDF u stranici; na mobitelima koji ne prikazuju PDF u stranici ostaje link */}
-      <object data={pdf} type="application/pdf" className="min-h-0 w-full flex-1">
+      {pdf && <object data={pdf} type="application/pdf" className="min-h-0 w-full flex-1">
         <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted">
           <p>Ovaj preglednik ne prikazuje PDF u stranici.</p>
           <a href={pdf} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-line bg-white px-3 py-2 text-ink">
             Otvori PDF
           </a>
         </div>
-      </object>
+      </object>}
 
       {/* Fiksni gumb na dnu */}
       {barkod && !plati && (

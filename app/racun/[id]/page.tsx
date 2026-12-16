@@ -20,8 +20,9 @@ export default async function Racun({
   if (!bill) notFound();
 
   const pdf = fileUrl(bill.racun);
-  if (!pdf) {
-    // Račun je samo na portalu pružatelja
+  const barkod = fileUrl(bill.barkod);
+  if (!pdf && !barkod) {
+    // Račun je samo na portalu pružatelja i nema barkoda
     if (bill.racun) redirect(bill.racun);
     notFound();
   }
@@ -34,7 +35,8 @@ export default async function Racun({
       iznos={eur(bill.iznos)}
       detalji={`${bill.poziv ?? ""}${bill.rok ? ` · rok ${datum(bill.rok)}` : ""}`}
       pdf={pdf}
-      barkod={fileUrl(bill.barkod)}
+      link={bill.racun ?? null}
+      barkod={barkod}
       placeno={bill.placeno}
       canSave={canSave()}
       startPlati={plati === "1"}
